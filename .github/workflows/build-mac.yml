@@ -12,6 +12,8 @@ jobs:
         run: swift --version
       - name: Build .app
         run: ./build_app.sh
+      - name: Verify architectures
+        run: lipo -info BuddhaSutra.app/Contents/MacOS/BuddhaSutra
       - name: Zip
         run: ditto -c -k --keepParent BuddhaSutra.app BuddhaSutra-mac.zip
       - uses: actions/upload-artifact@v4

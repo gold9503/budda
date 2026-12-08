@@ -3,8 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-swift build -c release
-BIN=$(swift build -c release --show-bin-path)
+# Intel(x86_64)과 Apple Silicon(arm64)을 모두 지원하는 유니버설 바이너리
+ARCHS="--arch arm64 --arch x86_64"
+swift build -c release $ARCHS
+BIN=$(swift build -c release $ARCHS --show-bin-path)
 
 APP="BuddhaSutra.app"
 rm -rf "$APP"
