@@ -1,0 +1,20 @@
+name: Build macOS app
+on:
+  push:
+    branches: ['claude/**']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Build .app
+        run: ./build_app.sh
+      - name: Zip
+        run: ditto -c -k --keepParent BuddhaSutra.app BuddhaSutra-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BuddhaSutra-mac
+          path: BuddhaSutra-mac.zip
